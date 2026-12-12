@@ -5,6 +5,8 @@ import { playwright } from '@vitest/browser-playwright'
 
 export default defineConfig({
   plugins: [react()],
+  // node_modules がリンクでも、リンク先のパスに置き換えず依存パッケージとして扱う
+  resolve: { preserveSymlinks: true },
   base: '/glb-image-extractor/',
   server: {
     headers: {
