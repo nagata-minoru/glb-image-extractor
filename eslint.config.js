@@ -4,7 +4,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  // node_modules を node_modules.noindex へのリンクにしている環境では、実体が自動で除外されない
+  { ignores: ['dist', 'node_modules.noindex'] },
   js.configs.recommended,
   ...tseslint.configs['flat/recommended'],
   reactHooks.configs.flat.recommended,
